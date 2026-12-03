@@ -10,7 +10,10 @@ const todoSlice=createSlice({
             state.todo.push(action.payload);
         },
         edittodo:(state,action)=>{
-            state.todo.find((item)=>item.id===action.payload.id);
+            const item=state.todo.find((item)=>item.id===action.payload.id);
+            if(item){
+                item.title=action.payload.title;
+            }
         },
         deletetodo:(state,action)=>{
            state.todo=state.todo.filter((item)=>item.id!==action.payload);
