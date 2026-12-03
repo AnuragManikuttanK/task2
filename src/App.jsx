@@ -37,7 +37,7 @@ function App(){
         <button onClick={handle}>{edit!==null ? "Update" : "Add"}</button>
         {todo.map((item)=>(
             <div key={item.id}>
-                <span>{item.title}</span>
+                <h4>{item.title}</h4>
                 <button onClick={()=>{setEdit(item.id); setNote(item.title)}}>Edit</button>
                 <button onClick={()=>dispatch(deletetodo(item.id))}>Delete</button>
             </div>
